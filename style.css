@@ -1,0 +1,606 @@
+/* =============================================
+   style.css — Khayla Portfolio (FIXED)
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: #333;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+span { color: #d4c06e; }
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: #2a2a2a;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #d4c06e;
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s;
+    position: relative;
+    padding-bottom: 3px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: #d4c06e;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover { color: #d4c06e; }
+.nav-links a:hover::after { width: 100%; }
+
+/* =============================================
+   HERO / HOME
+   ============================================= */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 8%;
+    background: #333;
+    min-height: 90vh;
+}
+
+.hero-text h4 {
+    color: #d4c06e;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.hero-text h1 {
+    font-size: 45px;
+    margin: 10px 0;
+    font-style: italic;
+    font-weight: 700;
+    color: #fff;
+}
+
+.hero-text p {
+    color: #aaa;
+    font-size: 16px;
+    font-style: italic;
+    max-width: 420px;
+}
+
+.hero-image img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 12px solid #2d4a77;
+    object-fit: cover;
+    display: block;
+}
+
+/* =============================================
+   ABOUT ME
+   ============================================= */
+.about {
+    background: #555;
+    padding: 80px 8%;
+}
+
+.about-container {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.about-img-main {
+    width: 260px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: #444;
+    display: block;
+}
+
+.about-content { flex: 1; }
+
+.about-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.text-wrapper p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.85;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+/* Tombol Read More */
+#btn-read-more {
+    margin-top: 18px;
+    background: transparent;
+    border: 1.5px solid #d4c06e;
+    color: #d4c06e;
+    padding: 7px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 600;
+    transition: background 0.25s, color 0.25s;
+}
+#btn-read-more:hover {
+    background: #d4c06e;
+    color: #333;
+}
+
+/* =============================================
+   MODAL READ MORE — FIXED & SCROLLABLE
+   ============================================= */
+
+/* Overlay gelap menutupi seluruh layar */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Saat modal aktif */
+.modal-overlay.show-modal {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Kotak modal */
+.modal-content {
+    background: #3a3a3a;
+    border: 2px solid #d4c06e;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;        /* batas tinggi maksimal */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: hidden;
+}
+
+.modal-overlay.show-modal .modal-content {
+    transform: scale(1);
+}
+
+/* Tombol tutup × */
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #d4c06e;
+    line-height: 1;
+    z-index: 1;
+}
+.close-btn:hover { color: #fff; }
+
+/* Bagian dalam modal yang BISA DI-SCROLL */
+.modal-body {
+    padding: 16px 30px 28px;
+    overflow-y: auto;        /* ← INI yang bikin bisa scroll */
+    flex: 1;
+}
+
+.modal-body p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.85;
+    font-style: italic;
+    margin-bottom: 14px;
+}
+
+/* Foto di dalam modal */
+.file-display { margin-top: 14px; }
+.file-display img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 2px solid #d4c06e;
+    display: block;
+}
+
+/* =============================================
+   SKILLS
+   ============================================= */
+.skills {
+    padding: 80px 8%;
+    background: #2e2e2e;
+    text-align: center;
+}
+
+.skills h2 {
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.skills-wrapper {
+    max-width: 800px;
+    margin: 40px auto 0;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 16px;
+}
+
+.skill-icon {
+    font-size: 38px;
+    width: 46px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.skill-name {
+    width: 110px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 15px;
+    color: #eee;
+}
+
+.progress-container {
+    flex-grow: 1;
+    background: #555;
+    height: 22px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #b8973a, #d4c06e);
+    height: 100%;
+    border-radius: 20px;
+}
+
+.percent {
+    font-weight: 700;
+    width: 45px;
+    text-align: right;
+    color: #d4c06e;
+    font-size: 14px;
+}
+
+/* =============================================
+   PORTFOLIO
+   ============================================= */
+.portfolio {
+    background: #3a3a3a;
+    padding: 80px 8%;
+}
+
+.portfolio h2 {
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 0;
+}
+
+.portfolio-container {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    align-items: flex-start;
+}
+
+.portfolio-sidebar {
+    border-right: 1px solid #666;
+    padding-right: 28px;
+    flex-shrink: 0;
+}
+
+.portfolio-sidebar ul { list-style: none; }
+
+.portfolio-sidebar li {
+    font-size: 15px;
+    color: #bbb;
+    padding: 10px 0;
+    border-bottom: 1px solid #555;
+    cursor: pointer;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.portfolio-sidebar li:first-child { border-top: 1px solid #555; }
+
+.portfolio-sidebar li.active,
+.portfolio-sidebar li:hover {
+    color: #d4c06e;
+    font-weight: 600;
+}
+
+.portfolio-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.port-item {
+    display: block;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #2a2a2a;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.port-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.port-item:hover img { transform: scale(1.06); }
+
+.port-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(184, 151, 58, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 8px;
+}
+
+.port-item:hover .port-overlay { opacity: 1; }
+
+.port-overlay span {
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    gap: 20px;
+    color: #d4c06e;
+}
+
+.divider hr {
+    width: 30%;
+    border: none;
+    border-top: 1px solid #666;
+}
+
+.divider i { font-size: 18px; }
+
+/* =============================================
+   CONTACT
+   ============================================= */
+.contact {
+    padding: 80px 8%;
+    background: #333;
+}
+
+.contact h2 {
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.contact-box {
+    border: 1px solid #666;
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.contact-info {
+    flex: 1;
+    padding: 40px;
+    border-right: 1px solid #666;
+}
+
+.contact-info h3 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+    margin-top: 16px;
+}
+.contact-info h3:first-child { margin-top: 0; }
+
+.contact-info p {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.contact-info i { color: #d4c06e; }
+
+.contact-form {
+    flex: 1;
+    padding: 40px;
+    background: #3a3a3a;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid #666;
+    border-radius: 25px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.25s;
+}
+
+.contact-form textarea {
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: #d4c06e; }
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: #777; }
+
+.contact-form button,
+#btn-send {
+    width: 100%;
+    padding: 11px;
+    background: #d4c06e;
+    border: none;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #333;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.contact-form button:hover,
+#btn-send:hover {
+    background: #b8973a;
+    transform: translateY(-2px);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 8%;
+    border-top: 1px solid #555;
+    background: #2a2a2a;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.v-line {
+    width: 1px;
+    height: 40px;
+    background: #666;
+}
+
+.footer-left p {
+    font-size: 13px;
+    color: #888;
+}
+
+.footer-social i {
+    margin-left: 18px;
+    font-size: 18px;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+.footer-social i:hover { color: #d4c06e; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 60px 6%;
+        gap: 30px;
+    }
+    .hero-text p { margin: 0 auto; }
+    .hero-image img { width: 180px; height: 180px; }
+
+    .about-container { flex-direction: column; }
+    .about-img-main { width: 100%; height: 260px; }
+
+    .portfolio-container { flex-direction: column; }
+    .portfolio-sidebar { border-right: none; border-bottom: 1px solid #555; padding-bottom: 16px; }
+    .portfolio-sidebar ul { display: flex; flex-wrap: wrap; gap: 8px; }
+    .portfolio-sidebar li { border: 1px solid #555; padding: 4px 12px; border-radius: 20px; }
+
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .contact-box { flex-direction: column; }
+    .contact-info { border-right: none; border-bottom: 1px solid #555; }
+
+    .footer { justify-content: center; text-align: center; }
+    .footer-left { flex-direction: column; gap: 8px; }
+    .v-line { display: none; }
+
+    .modal-content { width: 95%; max-height: 85vh; }
+}
